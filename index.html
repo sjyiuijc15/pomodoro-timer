@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- title bar -->
+    <header class="title-bar">
+      <span class="title-text">番茄钟</span>
+    </header>
+
+    <!-- timer circle -->
+    <div class="timer-container">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="ring-bg" cx="100" cy="100" r="88" />
+        <circle class="ring-fill" cx="100" cy="100" r="88" />
+      </svg>
+      <div class="timer-content">
+        <div class="timer-label" id="mode-label">专注</div>
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="session-info" id="session-info">第 1 轮</div>
+      </div>
+    </div>
+
+    <!-- controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-start">
+        <span class="btn-icon">▶</span> 开始
+      </button>
+      <button class="btn btn-secondary" id="btn-pause" disabled>
+        <span class="btn-icon">⏸</span> 暂停
+      </button>
+      <button class="btn btn-danger" id="btn-reset">
+        <span class="btn-icon">↺</span> 重置
+      </button>
+    </div>
+
+    <!-- stats -->
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-value" id="stat-focus">0</span>
+        <span class="stat-label">今日专注</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="stat-sessions">0</span>
+        <span class="stat-label">完成轮次</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="stat-total">0m</span>
+        <span class="stat-label">总时长</span>
+      </div>
+    </div>
+
+    <!-- settings toggle -->
+    <div class="settings-section">
+      <button class="btn-text" id="btn-toggle-settings">⚙ 设置</button>
+      <div class="settings-panel hidden" id="settings-panel">
+        <div class="setting-row">
+          <label>专注时长 (分钟)</label>
+          <input type="number" id="focus-duration" min="1" max="120" value="25" />
+        </div>
+        <div class="setting-row">
+          <label>短休息 (分钟)</label>
+          <input type="number" id="short-break" min="1" max="30" value="5" />
+        </div>
+        <div class="setting-row">
+          <label>长休息 (分钟)</label>
+          <input type="number" id="long-break" min="1" max="60" value="15" />
+        </div>
+        <div class="setting-row">
+          <label>长休息间隔 (轮)</label>
+          <input type="number" id="long-break-interval" min="2" max="10" value="4" />
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-save-settings">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
